@@ -73,8 +73,11 @@ def validate(entry: str) -> None:
     lines = entry.splitlines()
     if len(lines) != 3:
         raise ValueError(f"entry must be 3 lines, got {len(lines)}")
-    if entry.count(PRODUCT_SLOT) != 1:
-        raise ValueError("exactly one swappable [PRODUCT] slot required")
+    slot_count = entry.count(PRODUCT_SLOT)
+    if slot_count != 1:
+        raise ValueError(
+            f"exactly one swappable [PRODUCT] slot required, found {slot_count}"
+        )
     for name, value in LOCKED_SLOTS.items():
         slot = f"[{name}: {value}]"
         if entry.count(slot) != 1:
